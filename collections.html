@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collections — BESCO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--black:#09090d;--bg:#0c0c12;--panel:#111118;--border:#1e1e2a;--text:#c8c8d8;--muted:#5a5a72;--white:#f0f0f6;--purple:#8060c8;--pink:#c84870;--blue:#4ab8d4;--nav-h:70px;--transition:0.35s cubic-bezier(0.16,1,0.3,1);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{background:var(--black);color:var(--text);font-family:'Montserrat',sans-serif;font-weight:300;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--black);}::-webkit-scrollbar-thumb{background:var(--border);}
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav-h);display:flex;justify-content:space-between;align-items:center;padding:0 60px;background:rgba(9,9,13,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;letter-spacing:0.28em;color:var(--white);text-decoration:none;}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
+.nav-links a{font-size:0.62rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color var(--transition);position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--purple);transform:scaleX(0);transition:transform var(--transition);}
+.nav-links a:hover,.nav-links a.active{color:var(--white);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+.nav-shop{font-size:0.6rem!important;color:var(--white)!important;border:1px solid var(--border);padding:9px 22px;text-decoration:none;transition:border-color var(--transition)!important;}
+.nav-shop::after{display:none!important;}
+.nav-shop:hover{border-color:var(--purple)!important;}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.ham span{display:block;width:22px;height:1px;background:var(--white);}
+
+/* PAGE HERO */
+.page-hero{margin-top:var(--nav-h);padding:80px 60px 60px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.page-hero::before{content:'Collections';position:absolute;right:40px;top:50%;transform:translateY(-50%);font-family:'Cormorant Garamond',serif;font-size:10rem;font-weight:600;color:#ffffff03;pointer-events:none;white-space:nowrap;letter-spacing:0.05em;}
+.ph-label{font-size:0.6rem;font-weight:500;letter-spacing:0.4em;text-transform:uppercase;color:var(--purple);display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.ph-label::before{content:'';width:28px;height:1px;background:var(--purple);}
+.ph-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5rem);font-weight:300;color:var(--white);line-height:1;}
+.ph-title em{font-style:italic;color:var(--purple);}
+.ph-sub{font-size:0.82rem;color:var(--muted);line-height:1.8;margin-top:16px;max-width:500px;}
+
+/* FILTER BAR */
+.filter-bar{padding:28px 60px;border-bottom:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.filter-label{font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-right:12px;}
+.filter-btn{font-size:0.58rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;padding:8px 18px;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all var(--transition);}
+.filter-btn:hover,.filter-btn.active{border-color:var(--purple);color:var(--white);background:transparent;}
+.filter-btn.active{background:var(--purple);border-color:var(--purple);}
+
+/* SEASON BLOCK */
+.season-block{padding:80px 60px 0;}
+.sb-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--border);}
+.sb-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--white);}
+.sb-meta{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);}
+
+/* PRODUCT GRID */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.prod-card{position:relative;overflow:hidden;cursor:pointer;background:var(--panel);}
+.prod-card:first-child{grid-column:span 2;}
+.prod-visual{aspect-ratio:4/5;position:relative;overflow:hidden;}
+.prod-card:first-child .prod-visual{aspect-ratio:8/5;}
+.pv-fill{position:absolute;inset:0;transition:transform 0.65s cubic-bezier(0.16,1,0.3,1);}
+.prod-card:hover .pv-fill{transform:scale(1.04);}
+.pv1{background:linear-gradient(150deg,#1a1030 0%,#0e0a1e 60%,#080610 100%);display:flex;align-items:center;justify-content:center;}
+.pv2{background:linear-gradient(150deg,#1e0c22 0%,#120810 60%,#080608 100%);display:flex;align-items:center;justify-content:center;}
+.pv3{background:linear-gradient(150deg,#0a1428 0%,#060e1c 60%,#060810 100%);display:flex;align-items:center;justify-content:center;}
+.pv4{background:linear-gradient(150deg,#140c1a 0%,#0e0a12 60%,#080608 100%);display:flex;align-items:center;justify-content:center;}
+.pv5{background:linear-gradient(150deg,#1e1030 0%,#120a20 60%,#080610 100%);display:flex;align-items:center;justify-content:center;}
+.pv6{background:linear-gradient(150deg,#0a0e1e 0%,#060a16 60%,#060810 100%);display:flex;align-items:center;justify-content:center;}
+/* Fabric texture pattern */
+.pv1::before,.pv2::before,.pv3::before,.pv4::before,.pv5::before,.pv6::before{content:'';position:absolute;inset:0;}
+.pv1::before{background:repeating-linear-gradient(0deg,transparent,transparent 12px,#8060c80a 12px,#8060c80a 13px),repeating-linear-gradient(90deg,transparent,transparent 12px,#8060c80a 12px,#8060c80a 13px);}
+.pv2::before{background:repeating-linear-gradient(45deg,transparent,transparent 8px,#c8487009 8px,#c8487009 9px);}
+.pv3::before{background:repeating-linear-gradient(-45deg,transparent,transparent 8px,#4ab8d408 8px,#4ab8d408 9px);}
+.pv4::before{background:repeating-linear-gradient(0deg,transparent,transparent 8px,#8060c808 8px,#8060c808 9px);}
+.pv5::before{background:repeating-linear-gradient(30deg,transparent,transparent 10px,#8060c807 10px,#8060c807 11px);}
+.pv6::before{background:repeating-linear-gradient(-30deg,transparent,transparent 10px,#4ab8d407 10px,#4ab8d407 11px);}
+.pv-label{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:600;color:#ffffff05;user-select:none;position:relative;z-index:1;}
+.prod-card:first-child .pv-label{font-size:8rem;}
+.prod-tag{position:absolute;top:16px;left:16px;font-size:0.55rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;padding:6px 12px;background:var(--purple);color:var(--white);}
+.prod-tag.ltd{background:var(--pink);}
+.prod-tag.soon{background:transparent;border:1px solid var(--border);color:var(--muted);}
+.prod-info{padding:22px 20px;background:var(--panel);}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;color:var(--white);}
+.prod-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.prod-season{font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);}
+.prod-cta{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--purple);cursor:pointer;transition:color var(--transition);}
+.prod-card:hover .prod-cta{color:var(--white);}
+
+/* SECOND SEASON */
+.season2{padding:60px 60px 80px;}
+.prod-grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:40px;}
+.pc2{position:relative;overflow:hidden;cursor:pointer;background:var(--panel);}
+.pc2-visual{aspect-ratio:3/4;position:relative;overflow:hidden;}
+.p2fill{position:absolute;inset:0;transition:transform 0.65s cubic-bezier(0.16,1,0.3,1);}
+.pc2:hover .p2fill{transform:scale(1.04);}
+.p2a{background:linear-gradient(145deg,#0e1020,#0a0c18);display:flex;align-items:center;justify-content:center;}
+.p2b{background:linear-gradient(145deg,#1a0c10,#120a0e);display:flex;align-items:center;justify-content:center;}
+.p2c{background:linear-gradient(145deg,#100c20,#0c0a18);display:flex;align-items:center;justify-content:center;}
+.p2a::before,.p2b::before,.p2c::before{content:'';position:absolute;inset:0;}
+.p2a::before{background:repeating-linear-gradient(90deg,transparent,transparent 20px,#4ab8d408 20px,#4ab8d408 21px);}
+.p2b::before{background:repeating-linear-gradient(60deg,transparent,transparent 14px,#c8487008 14px,#c8487008 15px);}
+.p2c::before{background:repeating-linear-gradient(120deg,transparent,transparent 14px,#8060c808 14px,#8060c808 15px);}
+.p2-lbl{font-family:'Cormorant Garamond',serif;font-size:6rem;font-weight:600;color:#ffffff05;user-select:none;position:relative;z-index:1;}
+.pc2-info{padding:20px;background:var(--panel);}
+.pc2-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--white);}
+.pc2-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.pc2-season{font-size:0.56rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);}
+.pc2-cta{font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--purple);}
+
+/* UPCOMING BANNER */
+.upcoming-banner{margin:0 60px 80px;padding:60px;background:var(--panel);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden;}
+.ub-bg{position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent,transparent 40px,#8060c804 40px,#8060c804 41px);}
+.ub-content{position:relative;z-index:1;}
+.ub-label{font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--purple);margin-bottom:14px;}
+.ub-title{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--white);}
+.ub-sub{font-size:0.82rem;color:var(--muted);margin-top:10px;}
+.btn-outline-pur{display:inline-block;padding:13px 38px;font-size:0.6rem;font-weight:600;letter-spacing:0.28em;text-transform:uppercase;color:var(--purple);background:transparent;text-decoration:none;border:1px solid var(--purple);transition:background var(--transition),color var(--transition);position:relative;z-index:1;}
+.btn-outline-pur:hover{background:var(--purple);color:var(--white);}
+
+/* FOOTER */
+.site-footer{background:var(--panel);border-top:1px solid var(--border);padding:70px 60px 40px;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:60px;padding-bottom:50px;border-bottom:1px solid var(--border);}
+.footer-brand p{font-size:0.78rem;line-height:1.9;color:var(--muted);margin-top:16px;max-width:240px;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;letter-spacing:0.25em;color:var(--white);}
+.footer-col h4{font-size:0.58rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:12px;}
+.footer-col ul li a{font-size:0.78rem;color:var(--muted);text-decoration:none;transition:color var(--transition);}
+.footer-col ul li a:hover{color:var(--white);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;}
+.footer-copy{font-size:0.6rem;letter-spacing:0.15em;color:var(--muted);}
+.footer-copy a{color:var(--purple);text-decoration:none;}
+.footer-socials{display:flex;gap:20px;}
+.footer-socials a{font-size:0.6rem;letter-spacing:0.15em;color:var(--muted);text-decoration:none;transition:color var(--transition);}
+.footer-socials a:hover{color:var(--white);}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){
+  .site-nav{padding:0 20px;}
+  .nav-links{display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:var(--black);flex-direction:column;justify-content:center;align-items:center;gap:32px;z-index:199;}
+  .nav-links.open{display:flex;}
+  .ham{display:flex;}
+  .page-hero{padding:60px 20px 40px;}
+  .page-hero::before{display:none;}
+  .filter-bar{padding:20px;}
+  .season-block,.season2{padding:50px 20px 0;}
+  .prod-grid{grid-template-columns:1fr 1fr;}
+  .prod-card:first-child{grid-column:span 2;}
+  .prod-grid2{grid-template-columns:1fr 1fr;}
+  .upcoming-banner{margin:0 20px 50px;padding:36px 24px;flex-direction:column;gap:28px;text-align:left;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:36px;}
+  .site-footer{padding:50px 20px 30px;}
+  .footer-bottom{flex-direction:column;gap:14px;text-align:center;}
+}
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="index.html" class="nav-logo">BESCO</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="collections.html" class="active">Collections</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="lookbook.html">Lookbook</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-shop">Shop Now</a></li>
+  </ul>
+  <div class="ham" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="page-hero reveal">
+  <div class="ph-label">Collections</div>
+  <h1 class="ph-title">The BESCO <em>Universe</em></h1>
+  <p class="ph-sub">Each collection is a chapter in our ongoing story — curated drops that blend ambition, artistry, and identity.</p>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active">All</button>
+  <button class="filter-btn">SS 2025</button>
+  <button class="filter-btn">Limited</button>
+  <button class="filter-btn">Upcoming</button>
+  <button class="filter-btn">Lifestyle</button>
+</div>
+
+<!-- SS 2025 -->
+<div class="season-block">
+  <div class="sb-header reveal">
+    <div class="sb-title">Spring / Summer 2025</div>
+    <div class="sb-meta">6 Pieces · Available Now</div>
+  </div>
+  <div class="prod-grid reveal">
+    <div class="prod-card">
+      <div class="prod-visual">
+        <div class="pv-fill pv1"><div class="pv-label">ML</div></div>
+        <div class="prod-tag">New</div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Midnight Luxe — Signature Jacket</div>
+        <div class="prod-row"><span class="prod-season">SS 2025</span><span class="prod-cta">View Piece →</span></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-visual">
+        <div class="pv-fill pv2"><div class="pv-label">CA</div></div>
+        <div class="prod-tag ltd">Limited</div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Crimson Aura — Evening Set</div>
+        <div class="prod-row"><span class="prod-season">Limited Run</span><span class="prod-cta">View Piece →</span></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-visual">
+        <div class="pv-fill pv3"><div class="pv-label">ON</div></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Ocean Noir — Resort Wear</div>
+        <div class="prod-row"><span class="prod-season">SS 2025</span><span class="prod-cta">View Piece →</span></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-visual">
+        <div class="pv-fill pv4"><div class="pv-label">VS</div></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Velvet Shadow — Tailored Trousers</div>
+        <div class="prod-row"><span class="prod-season">SS 2025</span><span class="prod-cta">View Piece →</span></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-visual">
+        <div class="pv-fill pv5"><div class="pv-label">DP</div></div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Deep Purple — Oversized Coat</div>
+        <div class="prod-row"><span class="prod-season">SS 2025</span><span class="prod-cta">View Piece →</span></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-visual">
+        <div class="pv-fill pv6"><div class="pv-label">SI</div></div>
+        <div class="prod-tag soon">Soon</div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Steel Indigo — Cargo Series</div>
+        <div class="prod-row"><span class="prod-season">Dropping Soon</span><span class="prod-cta">Notify Me →</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AW 2025 -->
+<div class="season2">
+  <div class="sb-header reveal">
+    <div class="sb-title">Autumn / Winter 2025 <span style="font-size:0.8rem;color:var(--muted);font-family:'Montserrat',sans-serif;font-weight:300;margin-left:12px;">— Preview</span></div>
+    <div class="sb-meta">3 Teaser Pieces · Coming Soon</div>
+  </div>
+  <div class="prod-grid2 reveal">
+    <div class="pc2">
+      <div class="pc2-visual">
+        <div class="p2fill p2a"><div class="p2-lbl">AW</div></div>
+        <div class="prod-tag soon">Preview</div>
+      </div>
+      <div class="pc2-info">
+        <div class="pc2-name">Frost Black — Heritage Overcoat</div>
+        <div class="pc2-row"><span class="pc2-season">AW 2025</span><span class="pc2-cta">Preview →</span></div>
+      </div>
+    </div>
+    <div class="pc2">
+      <div class="pc2-visual">
+        <div class="p2fill p2b"><div class="p2-lbl">RF</div></div>
+        <div class="prod-tag soon">Preview</div>
+      </div>
+      <div class="pc2-info">
+        <div class="pc2-name">Rouge Frost — Knitwear Edit</div>
+        <div class="pc2-row"><span class="pc2-season">AW 2025</span><span class="pc2-cta">Preview →</span></div>
+      </div>
+    </div>
+    <div class="pc2">
+      <div class="pc2-visual">
+        <div class="p2fill p2c"><div class="p2-lbl">EV</div></div>
+        <div class="prod-tag soon">Preview</div>
+      </div>
+      <div class="pc2-info">
+        <div class="pc2-name">Eclipse Violet — Formal Range</div>
+        <div class="pc2-row"><span class="pc2-season">AW 2025</span><span class="pc2-cta">Preview →</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UPCOMING -->
+<div class="upcoming-banner reveal">
+  <div class="ub-bg"></div>
+  <div class="ub-content">
+    <div class="ub-label">Notify Me</div>
+    <div class="ub-title">Lifestyle Collection — 2025</div>
+    <p class="ub-sub">Accessories, homeware &amp; lifestyle products. The BESCO universe expands.</p>
+  </div>
+  <a href="contact.html" class="btn-outline-pur">Get Early Access</a>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">BESCO</div>
+      <p>Where Style Meets Class. A modern fashion and lifestyle brand built for the next generation.</p>
+    </div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="collections.html">Collections</a></li><li><a href="lookbook.html">Lookbook</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Brand</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="about.html#founder">The Founder</a></li><li><a href="lookbook.html">Editorials</a></li></ul></div>
+    <div class="footer-col"><h4>Connect</h4><ul><li><a href="https://instagram.com/besco.co" target="_blank">Instagram</a></li><li><a href="contact.html">Collaborations</a></li><li><a href="contact.html">Press</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 BESCO. Founded by <a href="about.html">Balaji Pathakanuru</a>.</span>
+    <div class="footer-socials"><a href="https://instagram.com/besco.co" target="_blank">Instagram</a></div>
+    <span class="footer-copy">Where Style Meets Class</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));this.classList.add('active');}));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html> 

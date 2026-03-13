@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BESCO — Where Style Meets Class</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--black:#09090d;--bg:#0c0c12;--panel:#111118;--border:#1e1e2a;--text:#c8c8d8;--muted:#5a5a72;--white:#f0f0f6;--blue:#4ab8d4;--purple:#8060c8;--pink:#c84870;--nav-h:70px;--transition:0.35s cubic-bezier(0.16,1,0.3,1);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{background:var(--black);color:var(--text);font-family:'Montserrat',sans-serif;font-weight:300;overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--black);}::-webkit-scrollbar-thumb{background:var(--border);}
+
+/* NAV */
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav-h);display:flex;justify-content:space-between;align-items:center;padding:0 60px;background:transparent;border-bottom:1px solid transparent;transition:all var(--transition);}
+.site-nav.scrolled{background:rgba(9,9,13,0.97);border-bottom-color:var(--border);backdrop-filter:blur(12px);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;letter-spacing:0.28em;color:var(--white);text-decoration:none;}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
+.nav-links a{font-size:0.62rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:rgba(240,240,246,0.6);text-decoration:none;transition:color var(--transition);position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--purple);transform:scaleX(0);transition:transform var(--transition);}
+.nav-links a:hover,.nav-links a.active{color:var(--white);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+.nav-shop{font-size:0.6rem!important;font-weight:500!important;letter-spacing:0.25em!important;color:var(--white)!important;border:1px solid rgba(255,255,255,0.2);padding:9px 22px;text-decoration:none;transition:border-color var(--transition),background var(--transition)!important;}
+.nav-shop::after{display:none!important;}
+.nav-shop:hover{border-color:var(--purple)!important;background:var(--purple)!important;}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.ham span{display:block;width:22px;height:1px;background:var(--white);}
+
+/* HERO */
+.hero{height:100vh;display:flex;align-items:flex-end;padding:0 60px 80px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,#0e0e1a 0%,#09090d 60%);}
+.hero-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:28vw;font-weight:600;letter-spacing:0.02em;color:#ffffff03;white-space:nowrap;pointer-events:none;user-select:none;}
+.hero-accent{position:absolute;top:0;right:0;bottom:0;width:42%;background:var(--panel);border-left:1px solid var(--border);}
+.hero-accent-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;}
+.accent-line{height:1px;width:60%;background:linear-gradient(to right,transparent,var(--border),transparent);}
+.hero-content{position:relative;z-index:2;max-width:700px;}
+.hero-season{font-size:0.6rem;font-weight:500;letter-spacing:0.45em;text-transform:uppercase;color:var(--purple);margin-bottom:28px;animation:fadeUp 1s ease both;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,9vw,8rem);font-weight:300;line-height:0.95;letter-spacing:-0.01em;color:var(--white);animation:fadeUp 1s ease 0.15s both;}
+.hero-title strong{font-weight:600;}
+.hero-title em{font-style:italic;color:var(--purple);}
+.hero-sub{font-size:0.78rem;color:var(--muted);letter-spacing:0.15em;margin-top:28px;line-height:1.8;max-width:380px;animation:fadeUp 1s ease 0.3s both;}
+.hero-actions{display:flex;gap:16px;margin-top:40px;animation:fadeUp 1s ease 0.45s both;}
+.btn-primary{display:inline-block;padding:14px 42px;font-size:0.62rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--white);background:var(--purple);text-decoration:none;border:1px solid var(--purple);transition:background var(--transition),color var(--transition);}
+.btn-primary:hover{background:transparent;color:var(--purple);}
+.btn-outline{display:inline-block;padding:14px 42px;font-size:0.62rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--white);background:transparent;text-decoration:none;border:1px solid rgba(255,255,255,0.18);transition:border-color var(--transition);}
+.btn-outline:hover{border-color:var(--white);}
+.hero-scroll{position:absolute;bottom:40px;right:60px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.scroll-txt{font-size:0.55rem;letter-spacing:0.35em;color:var(--muted);text-transform:uppercase;writing-mode:vertical-lr;}
+.scroll-bar{width:1px;height:60px;background:linear-gradient(to bottom,var(--purple),transparent);animation:scrollAnim 2s ease-in-out infinite;}
+@keyframes scrollAnim{0%,100%{transform:scaleY(0);transform-origin:top;opacity:0;}50%{transform:scaleY(1);opacity:1;}}
+/* Floating stats on hero-accent */
+.hero-stat{position:absolute;text-align:center;}
+.hero-stat:nth-child(2){top:25%;left:50%;transform:translateX(-50%);}
+.hero-stat:nth-child(3){top:50%;left:50%;transform:translateX(-50%);}
+.hero-stat:nth-child(4){top:75%;left:50%;transform:translateX(-50%);}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--white);}
+.stat-l{font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;padding:15px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--panel);}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 22s linear infinite;}
+.mi{font-family:'Cormorant Garamond',serif;font-size:0.9rem;letter-spacing:0.5em;font-style:italic;color:var(--muted);padding:0 44px;text-transform:uppercase;}
+.mi.dot{color:var(--purple);font-style:normal;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* FEATURED COLLECTIONS */
+.collections{padding:100px 60px;}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;}
+.section-label{font-size:0.6rem;font-weight:500;letter-spacing:0.4em;text-transform:uppercase;color:var(--purple);display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.section-label::before{content:'';width:28px;height:1px;background:var(--purple);}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:300;line-height:1.1;color:var(--white);}
+.section-title em{font-style:italic;color:var(--purple);}
+.view-all{font-size:0.6rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color var(--transition);display:flex;align-items:center;gap:10px;}
+.view-all::after{content:'→';font-size:0.9rem;}
+.view-all:hover{color:var(--white);}
+.coll-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;}
+.coll-card{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--panel);cursor:pointer;}
+.coll-card.large{aspect-ratio:auto;grid-row:span 1;}
+.coll-visual{position:absolute;inset:0;transition:transform 0.7s cubic-bezier(0.16,1,0.3,1);}
+.coll-card:hover .coll-visual{transform:scale(1.04);}
+.cv-1{background:radial-gradient(ellipse 100% 120% at 50% 100%,#18103800,#0c0c18),linear-gradient(160deg,#14102a,#0c0c18);}
+.cv-2{background:radial-gradient(ellipse 100% 120% at 50% 100%,#1a0a1400,#0e0a14),linear-gradient(160deg,#1e0f20,#0c0c18);}
+.cv-3{background:radial-gradient(ellipse 100% 120% at 50% 100%,#0a141800,#0a0e14),linear-gradient(160deg,#0d1420,#0c0c18);}
+/* Cloth-like pattern overlays */
+.cv-1::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 30px,#8060c80a 30px,#8060c80a 31px),repeating-linear-gradient(90deg,transparent,transparent 30px,#8060c80a 30px,#8060c80a 31px);}
+.cv-2::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 20px,#c8487008 20px,#c8487008 21px);}
+.cv-3::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 20px,#4ab8d408 20px,#4ab8d408 21px);}
+/* Mannequin silhouette hint */
+.cv-1::after,.cv-2::after,.cv-3::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:80px;height:200px;background:linear-gradient(to top,#ffffff06,transparent);clip-path:polygon(30% 0%,70% 0%,85% 30%,90% 100%,10% 100%,15% 30%);}
+.coll-info{position:absolute;bottom:0;left:0;right:0;padding:28px;background:linear-gradient(to top,rgba(9,9,13,0.92),transparent);transform:translateY(6px);transition:transform var(--transition);}
+.coll-card:hover .coll-info{transform:translateY(0);}
+.coll-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--white);letter-spacing:0.05em;}
+.coll-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.coll-tag{font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--purple);}
+.coll-cta{font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);transition:color var(--transition);}
+.coll-card:hover .coll-cta{color:var(--white);}
+
+/* ABOUT STRIP */
+.about-strip{padding:100px 60px;display:grid;grid-template-columns:1fr 1fr;gap:120px;align-items:center;border-top:1px solid var(--border);}
+.about-img{position:relative;height:500px;}
+.ai-main{position:absolute;inset:0;background:linear-gradient(145deg,#14102a,#0c0c16);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.ai-main::before{content:'BESCO';font-family:'Cormorant Garamond',serif;font-size:9rem;font-weight:600;color:#ffffff04;position:absolute;letter-spacing:0.05em;}
+.ai-frame{position:absolute;top:16px;left:16px;right:16px;bottom:16px;border:1px solid var(--border);}
+.ai-corner{position:absolute;width:16px;height:16px;}
+.ai-corner.tl{top:8px;left:8px;border-top:1px solid var(--purple);border-left:1px solid var(--purple);}
+.ai-corner.tr{top:8px;right:8px;border-top:1px solid var(--purple);border-right:1px solid var(--purple);}
+.ai-corner.bl{bottom:8px;left:8px;border-bottom:1px solid var(--pink);border-left:1px solid var(--pink);}
+.ai-corner.br{bottom:8px;right:8px;border-bottom:1px solid var(--pink);border-right:1px solid var(--pink);}
+.badge{position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;background:var(--purple);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.badge-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--white);line-height:1;}
+.badge-l{font-size:0.5rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.6);}
+.about-body p{font-size:0.9rem;line-height:1.95;color:var(--muted);margin-top:20px;}
+.about-body p strong{color:var(--text);}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;padding-top:40px;border-top:1px solid var(--border);}
+.as-item{}
+.as-num{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;color:var(--white);line-height:1;}
+.as-lbl{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+
+/* FOUNDER FEATURE */
+.founder-feature{display:grid;grid-template-columns:1.2fr 1fr;background:var(--panel);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.ff-visual{background:linear-gradient(145deg,#100c20,#0d0a18);display:flex;align-items:center;justify-content:center;padding:80px;position:relative;overflow:hidden;min-height:500px;}
+.ff-visual::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 50px,#8060c806 50px,#8060c806 51px),repeating-linear-gradient(-45deg,transparent,transparent 50px,#8060c806 50px,#8060c806 51px);}
+.founder-card{position:relative;width:260px;z-index:2;}
+.fc-name{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;line-height:1;color:var(--white);}
+.fc-title{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--purple);margin-top:12px;}
+.fc-divider{height:1px;background:var(--border);margin:24px 0;}
+.fc-age{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);padding:8px 16px;font-size:0.62rem;letter-spacing:0.2em;color:var(--muted);}
+.fc-age span{color:var(--pink);}
+.ff-text{padding:80px 60px;display:flex;flex-direction:column;justify-content:center;}
+.ff-text p{font-size:0.88rem;line-height:1.95;color:var(--muted);margin-top:20px;}
+.ff-text p strong{color:var(--text);font-weight:500;}
+.quote{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;font-style:italic;color:var(--white);line-height:1.5;margin-top:32px;padding-left:20px;border-left:2px solid var(--purple);}
+.quote-by{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-top:12px;padding-left:20px;}
+
+/* VISION GRID */
+.vision-section{padding:100px 60px;}
+.vision-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:60px;}
+.vc{background:var(--black);padding:40px 28px;position:relative;overflow:hidden;transition:background var(--transition);}
+.vc:hover{background:var(--panel);}
+.vc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--purple);transform:scaleX(0);transition:transform var(--transition);}
+.vc:hover::before{transform:scaleX(1);}
+.vc-num{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;color:#ffffff04;position:absolute;top:10px;right:20px;}
+.vc-icon{font-size:1.6rem;margin-bottom:20px;opacity:0.7;}
+.vc-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--white);margin-bottom:12px;}
+.vc-desc{font-size:0.78rem;line-height:1.75;color:var(--muted);}
+
+/* LOOKBOOK STRIP */
+.lookbook{padding:100px 60px;background:var(--panel);border-top:1px solid var(--border);}
+.lb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:50px;}
+.lb-item{aspect-ratio:3/4;background:var(--black);position:relative;overflow:hidden;cursor:pointer;}
+.lb-fill{position:absolute;inset:0;transition:transform 0.6s cubic-bezier(0.16,1,0.3,1);}
+.lb-item:hover .lb-fill{transform:scale(1.06);}
+.lbf1{background:linear-gradient(160deg,#18103a,#0c0a18);display:flex;align-items:center;justify-content:center;}
+.lbf2{background:linear-gradient(160deg,#1a0e20,#0e0a14);display:flex;align-items:center;justify-content:center;}
+.lbf3{background:linear-gradient(160deg,#0e1420,#0a0c14);display:flex;align-items:center;justify-content:center;}
+.lbf4{background:linear-gradient(160deg,#1a0a10,#0e090d);display:flex;align-items:center;justify-content:center;}
+.lb-inner-txt{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:600;color:#ffffff06;user-select:none;}
+.lb-hover{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,9,13,0.88),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;opacity:0;transition:opacity var(--transition);}
+.lb-item:hover .lb-hover{opacity:1;}
+.lb-hover-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--white);}
+.lb-hover-sub{font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--purple);margin-top:4px;}
+
+/* INSTAGRAM STRIP */
+.ig-strip{padding:80px 60px;border-top:1px solid var(--border);text-align:center;}
+.ig-handle{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,4rem);font-weight:300;font-style:italic;color:var(--muted);text-decoration:none;transition:color var(--transition);display:inline-block;margin-top:20px;}
+.ig-handle:hover{color:var(--white);}
+.ig-sub{font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--muted);}
+
+/* FOOTER */
+.site-footer{background:var(--panel);border-top:1px solid var(--border);padding:70px 60px 40px;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:60px;padding-bottom:50px;border-bottom:1px solid var(--border);}
+.footer-brand p{font-size:0.78rem;line-height:1.9;color:var(--muted);margin-top:16px;max-width:240px;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;letter-spacing:0.25em;color:var(--white);}
+.footer-col h4{font-size:0.58rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:12px;}
+.footer-col ul li a{font-size:0.78rem;color:var(--muted);text-decoration:none;transition:color var(--transition);}
+.footer-col ul li a:hover{color:var(--white);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;}
+.footer-copy{font-size:0.6rem;letter-spacing:0.15em;color:var(--muted);}
+.footer-copy a{color:var(--purple);text-decoration:none;}
+.footer-socials{display:flex;gap:20px;}
+.footer-socials a{font-size:0.6rem;letter-spacing:0.15em;color:var(--muted);text-decoration:none;transition:color var(--transition);}
+.footer-socials a:hover{color:var(--white);}
+
+/* ANIMS */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-l{opacity:0;transform:translateX(-22px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal-l.visible{opacity:1;transform:translateX(0);}
+.reveal-r{opacity:0;transform:translateX(22px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal-r.visible{opacity:1;transform:translateX(0);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* MOBILE */
+@media(max-width:900px){
+  .site-nav{padding:0 20px;}
+  .nav-links{display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:var(--black);flex-direction:column;justify-content:center;align-items:center;gap:32px;z-index:199;}
+  .nav-links.open{display:flex;}
+  .ham{display:flex;}
+  .hero{padding:0 24px 60px;align-items:center;padding-top:var(--nav-h);}
+  .hero-accent{display:none;}
+  .hero-title{font-size:clamp(3rem,14vw,5rem);}
+  .hero-scroll{display:none;}
+  .collections{padding:70px 20px;}
+  .coll-grid{grid-template-columns:1fr 1fr;gap:2px;}
+  .section-header{flex-direction:column;align-items:flex-start;gap:16px;}
+  .about-strip{grid-template-columns:1fr;padding:70px 20px;gap:50px;}
+  .about-img{height:300px;}
+  .founder-feature{grid-template-columns:1fr;}
+  .ff-visual{min-height:300px;}
+  .ff-text{padding:50px 24px;}
+  .vision-cards{grid-template-columns:1fr 1fr;}
+  .vision-section,.lookbook,.ig-strip{padding:70px 20px;}
+  .lb-grid{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:36px;}
+  .site-footer{padding:50px 20px 30px;}
+  .footer-bottom{flex-direction:column;gap:14px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav" id="nav">
+  <a href="index.html" class="nav-logo">BESCO</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="collections.html">Collections</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="lookbook.html">Lookbook</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-shop">Shop Now</a></li>
+  </ul>
+  <div class="ham" id="ham" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-text">BESCO</div>
+  </div>
+  <div class="hero-accent">
+    <div class="hero-accent-inner">
+      <div class="hero-stat">
+        <div class="stat-n">2024</div>
+        <div class="stat-l">Est.</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-n">∞</div>
+        <div class="stat-l">Vision</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-n">1</div>
+        <div class="stat-l">Founder</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-season">New Collection — SS 2025</div>
+    <h1 class="hero-title">
+      Where<br>
+      <em>Style</em><br>
+      Meets Class
+    </h1>
+    <p class="hero-sub">A new generation of fashion. Built on ambition, shaped by creativity — BESCO redefines what it means to dress with intention.</p>
+    <div class="hero-actions">
+      <a href="collections.html" class="btn-primary">Explore Collections</a>
+      <a href="about.html" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-txt">Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="mi">BESCO</span><span class="mi dot">✦</span><span class="mi">Where Style Meets Class</span><span class="mi dot">✦</span><span class="mi">Fashion &amp; Lifestyle</span><span class="mi dot">✦</span><span class="mi">SS 2025 Collection</span><span class="mi dot">✦</span><span class="mi">Made in India</span><span class="mi dot">✦</span><span class="mi">Global Vision</span><span class="mi dot">✦</span>
+    <span class="mi">BESCO</span><span class="mi dot">✦</span><span class="mi">Where Style Meets Class</span><span class="mi dot">✦</span><span class="mi">Fashion &amp; Lifestyle</span><span class="mi dot">✦</span><span class="mi">SS 2025 Collection</span><span class="mi dot">✦</span><span class="mi">Made in India</span><span class="mi dot">✦</span><span class="mi">Global Vision</span><span class="mi dot">✦</span>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section class="collections">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Featured</div>
+      <h2 class="section-title">New <em>Collections</em></h2>
+    </div>
+    <a href="collections.html" class="view-all">View All</a>
+  </div>
+  <div class="coll-grid reveal">
+    <div class="coll-card">
+      <div class="coll-visual cv-1"></div>
+      <div class="coll-info">
+        <div class="coll-name">Midnight Luxe</div>
+        <div class="coll-meta"><span class="coll-tag">SS 2025</span><span class="coll-cta">Explore →</span></div>
+      </div>
+    </div>
+    <div class="coll-card">
+      <div class="coll-visual cv-2"></div>
+      <div class="coll-info">
+        <div class="coll-name">Crimson Aura</div>
+        <div class="coll-meta"><span class="coll-tag">Limited</span><span class="coll-cta">Explore →</span></div>
+      </div>
+    </div>
+    <div class="coll-card">
+      <div class="coll-visual cv-3"></div>
+      <div class="coll-info">
+        <div class="coll-name">Ocean Noir</div>
+        <div class="coll-meta"><span class="coll-tag">Upcoming</span><span class="coll-cta">Explore →</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section class="about-strip">
+  <div class="about-img reveal-l">
+    <div class="ai-main">
+      <div class="ai-corner tl"></div>
+      <div class="ai-corner tr"></div>
+      <div class="ai-corner bl"></div>
+      <div class="ai-corner br"></div>
+      <div class="ai-frame"></div>
+    </div>
+    <div class="badge">
+      <div class="badge-n">15</div>
+      <div class="badge-l">Young Founder</div>
+    </div>
+  </div>
+  <div class="about-body reveal-r">
+    <div class="section-label">About BESCO</div>
+    <h2 class="section-title">Born From <em>Ambition</em></h2>
+    <p>BESCO is a <strong>modern fashion and lifestyle brand</strong> rooted in the belief that style is a language — one that speaks of who you are and where you're going. Founded in India, built for the world.</p>
+    <p>Every collection is a chapter. Every piece, a statement. BESCO exists at the intersection of <strong>street culture, luxury craft, and futuristic vision</strong>.</p>
+    <div class="about-stats">
+      <div class="as-item"><div class="as-num">2024</div><div class="as-lbl">Year Founded</div></div>
+      <div class="as-item"><div class="as-num">India</div><div class="as-lbl">Originated</div></div>
+      <div class="as-item"><div class="as-num">∞</div><div class="as-lbl">Creative Vision</div></div>
+      <div class="as-item"><div class="as-num">Global</div><div class="as-lbl">Future Goal</div></div>
+    </div>
+    <div style="margin-top:40px;"><a href="about.html" class="btn-primary">Read Our Story</a></div>
+  </div>
+</section>
+
+<!-- FOUNDER FEATURE -->
+<section class="founder-feature">
+  <div class="ff-visual reveal-l">
+    <div class="founder-card">
+      <div class="fc-name">Balaji<br>Pathakanuru</div>
+      <div class="fc-title">Founder &amp; Creative Director</div>
+      <div class="fc-divider"></div>
+      <div class="fc-age">Age <span>15</span> · Young Entrepreneur · India</div>
+    </div>
+  </div>
+  <div class="ff-text reveal-r">
+    <div class="section-label">The Founder</div>
+    <h2 class="section-title">The <em>Vision</em> Behind It All</h2>
+    <p>At just <strong>15 years old</strong>, Balaji Pathakanuru is proving that ambition has no age limit. He launched BESCO with a singular goal: to build a <strong>global fashion and lifestyle empire</strong> from the ground up.</p>
+    <div class="quote">"I didn't wait for the right time. I decided the time was now."</div>
+    <div class="quote-by">— Balaji Pathakanuru</div>
+    <div style="margin-top:36px;"><a href="about.html" class="btn-outline">Meet the Founder</a></div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision-section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Our Vision</div>
+      <h2 class="section-title">Where BESCO Is <em>Headed</em></h2>
+    </div>
+  </div>
+  <div class="vision-cards">
+    <div class="vc reveal" style="transition-delay:0s">
+      <div class="vc-num">01</div>
+      <div class="vc-icon">👗</div>
+      <div class="vc-title">Fashion Collections</div>
+      <p class="vc-desc">Curated seasonal drops that fuse streetwear attitude with luxury finesse. Each piece tells a BESCO story.</p>
+    </div>
+    <div class="vc reveal" style="transition-delay:0.1s">
+      <div class="vc-num">02</div>
+      <div class="vc-icon">✦</div>
+      <div class="vc-title">Lifestyle Products</div>
+      <p class="vc-desc">Beyond clothing — accessories, homeware, and curated experiences that extend the BESCO universe.</p>
+    </div>
+    <div class="vc reveal" style="transition-delay:0.2s">
+      <div class="vc-num">03</div>
+      <div class="vc-icon">◈</div>
+      <div class="vc-title">Creative Design</div>
+      <p class="vc-desc">Art direction and visual storytelling at the intersection of technology, culture, and human creativity.</p>
+    </div>
+    <div class="vc reveal" style="transition-delay:0.3s">
+      <div class="vc-num">04</div>
+      <div class="vc-icon">◎</div>
+      <div class="vc-title">Global Expansion</div>
+      <p class="vc-desc">BESCO is not just a brand — it's a movement. Expanding across industries, cultures, and continents.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK STRIP -->
+<section class="lookbook">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Lookbook</div>
+      <h2 class="section-title">SS 2025 <em>Editorials</em></h2>
+    </div>
+    <a href="lookbook.html" class="view-all">Full Lookbook</a>
+  </div>
+  <div class="lb-grid">
+    <div class="lb-item reveal" style="transition-delay:0s">
+      <div class="lb-fill lbf1"><div class="lb-inner-txt">I</div></div>
+      <div class="lb-hover"><div class="lb-hover-name">Chapter I</div><div class="lb-hover-sub">Midnight Luxe</div></div>
+    </div>
+    <div class="lb-item reveal" style="transition-delay:0.1s">
+      <div class="lb-fill lbf2"><div class="lb-inner-txt">II</div></div>
+      <div class="lb-hover"><div class="lb-hover-name">Chapter II</div><div class="lb-hover-sub">Crimson Aura</div></div>
+    </div>
+    <div class="lb-item reveal" style="transition-delay:0.2s">
+      <div class="lb-fill lbf3"><div class="lb-inner-txt">III</div></div>
+      <div class="lb-hover"><div class="lb-hover-name">Chapter III</div><div class="lb-hover-sub">Ocean Noir</div></div>
+    </div>
+    <div class="lb-item reveal" style="transition-delay:0.3s">
+      <div class="lb-fill lbf4"><div class="lb-inner-txt">IV</div></div>
+      <div class="lb-hover"><div class="lb-hover-name">Chapter IV</div><div class="lb-hover-sub">Coming Soon</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="ig-strip">
+  <div class="section-label" style="justify-content:center;">Follow the Journey</div>
+  <a href="https://instagram.com/besco.co" target="_blank" class="ig-handle">@besco.co</a>
+  <p class="ig-sub" style="margin-top:12px;">instagram</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">BESCO</div>
+      <p>Where Style Meets Class. A modern fashion and lifestyle brand built for the next generation. Founded in India, made for the world.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="lookbook.html">Lookbook</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Brand</h4>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="about.html#founder">The Founder</a></li>
+        <li><a href="about.html#vision">Vision</a></li>
+        <li><a href="lookbook.html">Editorials</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://instagram.com/besco.co" target="_blank">Instagram</a></li>
+        <li><a href="contact.html">Collaborations</a></li>
+        <li><a href="contact.html">Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 BESCO. Founded by <a href="about.html">Balaji Pathakanuru</a>.</span>
+    <div class="footer-socials">
+      <a href="https://instagram.com/besco.co" target="_blank">Instagram</a>
+    </div>
+    <span class="footer-copy">Where Style Meets Class</span>
+  </div>
+</footer>
+
+<script>
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);});
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.12});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
